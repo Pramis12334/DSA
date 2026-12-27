@@ -1,31 +1,32 @@
+/**
+ * Definition for singly-linked list.
+ * function ListNode(val, next) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.next = (next===undefined ? null : next)
+ * }
+ */
+/**
+ * @param {ListNode} l1
+ * @param {ListNode} l2
+ * @return {ListNode}
+ */
 var addTwoNumbers = function(l1, l2) {
     let carry = 0;
-    let sum = [];
-        for (let i = 0; i<= l1.length; i++){
-            console.log((l1[i] !== null));
-                 console.log((l2[i] !==null));
-                 console.log((carry !== 0));
-            if(l1[i] !== null || l2[i] !==null || carry 
-                !== 0){
-                let x = (l1[i] || 0);
-                let y = (l2[i] || 0);
-                if((x + y + carry) > 9){
-            sum.push(Number(String(x + y + carry).slice(-1)));
-            carry=1;
-        } else {
-            sum.push(x + y + carry);
-            carry = 0;
+    let dummyHead = new ListNode();
+    let curr = dummyHead;
+        for(let i =0; i<(l1.length || l2.length); i++){
+            let x = l1[i] || 0;
+            let y = l2[i] || 0;
+            let add = x + y + carry;
+            if(add>9){
+                curr.next = new ListNode(Number(String(add).slice(-1)));
+                carry = 1;
+            } else {   
+            curr.next= new ListNode(add);
+            }
+            curr = curr.next;
         }
-        }
-    }
-    
-    return sum;
+    return dummyHead.next;
 };
-
-console.log(addTwoNumbers([9,9,9,9,9,9,9],
-[9,9,9,9]));
 console.log(addTwoNumbers([2,4,3],
 [5,6,4]));
-console.log(addTwoNumbers([0],
-[0]));
-
